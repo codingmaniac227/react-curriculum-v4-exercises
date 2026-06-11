@@ -1,6 +1,15 @@
 import { Link } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 
 export default function Home({ products }) {
+  const navigate = useNavigate();
+
+  const handleNavigateToProducts = (productId) => {
+    navigate(`products/${productId}`);
+  };
+
+  console.log(products);
+
   return (
     <section>
       <h2>Home</h2>
@@ -24,6 +33,7 @@ export default function Home({ products }) {
               padding: 10,
               background: '#fff',
             }}
+            onClick={() => handleNavigateToProducts(p.id)}
           >
             <img
               src={p.previewImage}
